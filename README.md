@@ -1,4 +1,4 @@
-# AI Engineer 24-Week Study Plan
+# AI Engineer Atlas
 
 An interactive, 24-week roadmap for becoming an AI engineer. The plan combines
 Python fundamentals, machine learning, deep learning, generative AI, MLOps,

@@ -272,133 +272,257 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      transition: all 160ms ease;
+      transition: all 180ms ease;
     }
     .tab-btn.active {
       border-color: var(--ink);
       background: var(--ink);
       color: white;
     }
-    .course-view {
-      display: none;
-      padding-bottom: 70px;
-    }
-    .course-view.active {
-      display: block;
-    }
-    .roadmap-view {
-      display: block;
-    }
-    .roadmap-view.hidden {
-      display: none;
-    }
-    .course-intro {
-      margin-bottom: 28px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-    .course-intro h2 { margin-top: 0; font-size: 26px; letter-spacing: -0.03em; }
-    .course-intro p { color: var(--muted); margin-bottom: 0; line-height: 1.6; font-size: 15px; }
-
-    .python-topics {
-      display: grid;
-      gap: 16px;
-    }
-    .python-topic-card {
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--card);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      transition: border-color 180ms ease, box-shadow 180ms ease;
-    }
-    .python-topic-card:hover {
-      border-color: #d7d1c3;
-    }
-    .python-topic-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-    }
-    .python-topic-title {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .python-topic-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-    }
-    .python-topic-card h3 {
-      margin: 0;
-      font-size: 19px;
-      letter-spacing: -0.02em;
-    }
-    .python-topic-toggle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #f0ede5;
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      color: var(--muted);
-      transition: transform 200ms ease;
-    }
-    .python-topic-card.open .python-topic-toggle {
-      transform: rotate(180deg);
-    }
-    .python-topic-body {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-    }
-    .python-topic-card.open .python-topic-body {
-      display: block;
-    }
-    .python-topic-body p {
-      color: var(--muted);
-      line-height: 1.65;
-      margin: 0 0 16px;
-      font-size: 15px;
-    }
-    .code-block {
-      background: #171714;
-      color: #f7f5ef;
-      border-radius: 12px;
-      padding: 16px 20px;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13.5px;
-      line-height: 1.55;
-      margin: 14px 0 0;
-      border: 1px solid #2a2a25;
-    }
-    .code-keyword { color: #ff5a36; font-weight: bold; }
-    .code-string { color: #51cf66; }
-    .code-comment { color: #868e96; font-style: italic; }
-    .code-builtin { color: #74c0fc; }
   </style>
 </head>
 <body>
   <header>
     <div class="shell nav">
-      <div class="brand"><span class="brand-mark">A</span><span>AI Engineer Atlas</span></div>
+      <div class="brand">
+        <div class="brand-mark">Py</div>
+        <span>Python Basic Course</span>
+      </div>
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-course="python-basic">Python Basic</button>
+      </div>
       <div class="nav-actions">
-        <input id="search" class="search" type="search" placeholder="Search roadmap" aria-label="Search roadmap">
+        <input class="search" type="search" placeholder="Search topics & weeks..." aria-label="Search">
       </div>
     </div>
   </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Comprehensive Curriculum</div>
+        <h1>Master <em>Python Basics</em> from Scratch</h1>
+      </div>
+      <div class="hero-copy">
+        A structured path through core Python programming, data structures, OOP, and real-world scripting.
+      </div>
+    </section>
+
+    <section class="progress-panel" aria-label="Course Progress">
+      <div>
+        <div class="progress-label">
+          <span>Overall Progress</span>
+          <strong id="progress-percent">0%</strong>
+        </div>
+        <div class="progress-track" style="margin-top: 10px;">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div style="color: var(--muted); font-size: 14px; line-height: 1.5;">
+        Check off topics and weeks as you complete them to track your mastery. Your progress is saved automatically.
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <h2 id="section-title">Course Weeks</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All Weeks</button>
+        <button class="filter" data-filter="incomplete">Incomplete</button>
+        <button class="filter" data-filter="completed">Completed</button>
+      </div>
+    </div>
+
+    <div class="weeks" id="weeks-container">
+      <!-- Dynamically rendered weeks -->
+    </div>
+    <div class="empty" id="empty-state">
+      No matching weeks or topics found. Try adjusting your search or filter.
+    </div>
+  </main>
+
+  <script>
+    const coursesData = {
+      "python-basic": {
+        title: "Python Basic Course",
+        weeks: [
+          {
+            id: 1,
+            phase: "Foundations",
+            title: "Introduction & Syntax",
+            topics: ["Variables", "Data Types", "Operators", "Basic I/O", "Type Conversion"]
+          },
+          {
+            id: 2,
+            phase: "Control Flow",
+            title: "Conditionals & Loops",
+            topics: ["if / elif / else", "for loops", "while loops", "break & continue", "Nested Loops"]
+          },
+          {
+            id: 3,
+            phase: "Data Structures",
+            title: "Lists & Tuples",
+            topics: ["List Methods", "Slicing", "List Comprehensions", "Tuples & Packing", "Immutability"]
+          },
+          {
+            id: 4,
+            phase: "Data Structures",
+            title: "Dictionaries & Sets",
+            topics: ["Dict Methods", "Key-Value Pairs", "Sets & Operations", "Set Comprehensions", "Iteration"]
+          },
+          {
+            id: 5,
+            phase: "Functions",
+            title: "Functions & Scope",
+            topics: ["Defining Functions", "Parameters & Arguments", "Return Values", "Lambda Functions", "Local vs Global Scope"]
+          },
+          {
+            id: 6,
+            phase: "Modules & I/O",
+            title: "File Handling & Modules",
+            topics: ["Reading Files", "Writing Files", "Importing Modules", "math & random", "with Statement"]
+          },
+          {
+            id: 7,
+            phase: "Error Handling",
+            title: "Exceptions & Debugging",
+            topics: ["try / except", "finally block", "Raising Exceptions", "Custom Exceptions", "Debugging Tips"]
+          },
+          {
+            id: 8,
+            phase: "Object-Oriented Python",
+            title: "Classes & Objects",
+            topics: ["Class Definition", "Constructor (__init__)", "Instance Methods", "Attributes", "Self Parameter"]
+          },
+          {
+            id: 9,
+            phase: "Object-Oriented Python",
+            title: "OOP Pillars",
+            topics: ["Inheritance", "Method Overriding", "Encapsulation", "Polymorphism", "Super() Function"]
+          },
+          {
+            id: 10,
+            phase: "Capstone",
+            title: "Final Project & Review",
+            topics: ["Project Planning", "CLI Application", "Code Refactoring", "Unit Testing basics", "Course Wrap-up"]
+          }
+        ]
+      }
+    };
+
+    let currentCourseKey = "python-basic";
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    // Load saved progress
+    function getSavedProgress() {
+      try {
+        const saved = localStorage.getItem("python_basic_progress");
+        return saved ? JSON.parse(saved) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    let progressState = getSavedProgress();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem("python_basic_progress", JSON.stringify(progressState));
+      } catch (e) {}
+    }
+
+    const weeksContainer = document.getElementById("weeks-container");
+    const emptyState = document.getElementById("empty-state");
+    const progressFill = document.getElementById("progress-fill");
+    const progressPercent = document.getElementById("progress-percent");
+    const searchInput = document.querySelector(".search");
+    const filterButtons = document.querySelectorAll(".filter");
+
+    function render() {
+      const course = coursesData[currentCourseKey];
+      if (!course) return;
+
+      weeksContainer.innerHTML = "";
+      let completedCount = 0;
+      let visibleCount = 0;
+
+      course.weeks.forEach(week => {
+        const isCompleted = !!progressState[week.id];
+        if (isCompleted) completedCount++;
+
+        // Apply filters
+        if (activeFilter === "completed" && !isCompleted) return;
+        if (activeFilter === "incomplete" && isCompleted) return;
+
+        // Apply search query
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const matchesTitle = week.title.toLowerCase().includes(q) || week.phase.toLowerCase().includes(q);
+          const matchesTopics = week.topics.some(t => t.toLowerCase().includes(q));
+          if (!matchesTitle && !matchesTopics) return;
+        }
+
+        visibleCount++;
+
+        const weekEl = document.createElement("div");
+        weekEl.className = `week ${isCompleted ? "completed" : ""}`;
+        weekEl.innerHTML = `
+          <div class="week-number">
+            <div>
+              <span>Week</span>
+              <strong>${week.id < 10 ? '0' + week.id : week.id}</strong>
+            </div>
+          </div>
+          <div class="week-details">
+            <div class="phase-name">${week.phase}</div>
+            <h3>${week.title}</h3>
+          </div>
+          <div class="topics">
+            ${week.topics.map(t => `<span class="topic">${t}</span>`).join("")}
+          </div>
+          <button class="check" title="${isCompleted ? 'Mark incomplete' : 'Mark completed'}" aria-label="Toggle completion">
+            ✓
+          </button>
+        `;
+
+        const checkBtn = weekEl.querySelector(".check");
+        checkBtn.addEventListener("click", () => {
+          progressState[week.id] = !progressState[week.id];
+          saveProgress();
+          render();
+        });
+
+        weeksContainer.appendChild(weekEl);
+      });
+
+      // Empty state
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+
+      // Progress bar
+      const totalWeeks = course.weeks.length;
+      const pct = Math.round((completedCount / totalWeeks) * 100);
+      progressFill.style.width = pct + "%";
+      progressPercent.textContent = pct + "%";
+    }
+
+    // Event listeners for filters
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.getAttribute("data-filter");
+        render();
+      });
+    });
+
+    // Search input
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>

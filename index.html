@@ -257,6 +257,140 @@
       .week-details { grid-column: 2 / 3; }
       .topics { grid-column: 2 / 4; }
     }
+
+    /* Python Basic Course Styles */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+    .tab-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: white;
+    }
+    .course-view {
+      display: none;
+      padding-bottom: 70px;
+    }
+    .course-view.active {
+      display: block;
+    }
+    .roadmap-view {
+      display: block;
+    }
+    .roadmap-view.hidden {
+      display: none;
+    }
+    .course-intro {
+      margin-bottom: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .course-intro h2 { margin-top: 0; font-size: 26px; letter-spacing: -0.03em; }
+    .course-intro p { color: var(--muted); margin-bottom: 0; line-height: 1.6; font-size: 15px; }
+
+    .python-topics {
+      display: grid;
+      gap: 16px;
+    }
+    .python-topic-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .python-topic-card:hover {
+      border-color: #d7d1c3;
+    }
+    .python-topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .python-topic-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .python-topic-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .python-topic-card h3 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .python-topic-toggle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #f0ede5;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 200ms ease;
+    }
+    .python-topic-card.open .python-topic-toggle {
+      transform: rotate(180deg);
+    }
+    .python-topic-body {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .python-topic-card.open .python-topic-body {
+      display: block;
+    }
+    .python-topic-body p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 16px;
+      font-size: 15px;
+    }
+    .code-block {
+      background: #171714;
+      color: #f7f5ef;
+      border-radius: 12px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 14px 0 0;
+      border: 1px solid #2a2a25;
+    }
+    .code-keyword { color: #ff5a36; font-weight: bold; }
+    .code-string { color: #51cf66; }
+    .code-comment { color: #868e96; font-style: italic; }
+    .code-builtin { color: #74c0fc; }
   </style>
 </head>
 <body>
@@ -268,178 +402,3 @@
       </div>
     </div>
   </header>
-
-  <main class="shell">
-    <section class="hero">
-      <div>
-        <span class="eyebrow">Curriculum Roadmap</span>
-        <h1>Master <em>AI Engineering</em> from Foundations to Production</h1>
-      </div>
-      <p class="hero-copy">A comprehensive 24-week path covering Python foundations, Machine Learning, Deep Learning, LLMs, and Production Deployment.</p>
-    </section>
-
-    <div class="progress-panel">
-      <div class="progress-label">
-        <div>
-          <span>Overall Progress</span>
-          <div><strong id="progress-count">0</strong> / <span id="total-count">24</span> weeks</div>
-        </div>
-        <span id="progress-percent">0%</span>
-      </div>
-      <div class="progress-track">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-    </div>
-
-    <div class="toolbar">
-      <h2>Curriculum Modules</h2>
-      <div class="filters">
-        <button class="filter active" data-filter="all">All Weeks</button>
-        <button class="filter" data-filter="python">Python Foundations</button>
-        <button class="filter" data-filter="ml">Machine Learning</button>
-        <button class="filter" data-filter="dl">Deep Learning</button>
-        <button class="filter" data-filter="llm">LLMs & GenAI</button>
-        <button class="filter" data-filter="prod">Production & MLOps</button>
-      </div>
-    </div>
-
-    <div id="weeks-container" class="weeks"></div>
-    <div id="empty-state" class="empty">No matching curriculum weeks found.</div>
-  </main>
-
-  <script>
-    const curriculumData = [
-      { week: 1, phase: "Python Foundations", title: "Advanced Python & Data Structures", category: "python", topics: ["Type Hints", "Iterators & Generators", "Decorators", "AsyncIO", "Dataclasses"] },
-      { week: 2, phase: "Python Foundations", title: "Functional Programming & Concurrency", category: "python", topics: ["Lambda & Closures", "Multiprocessing", "Threading", "Memory Management", "Profiling"] },
-      { week: 3, phase: "Python Foundations", title: "Engineering Tooling & Testing", category: "python", topics: ["Pytest", "Poetry", "Linter & Formatters", "CI/CD Setup", "Type Checking with MyPy"] },
-      { week: 4, phase: "Python Foundations", title: "Algorithms & Data Manipulation", category: "python", topics: ["NumPy Vectorization", "Pandas Performance", "Algorithmic Complexity", "Data Cleaning Pipelines", "Custom Data Structures"] },
-      
-      { week: 5, phase: "Machine Learning", title: "Supervised Learning Fundamentals", category: "ml", topics: ["Linear & Logistic Regression", "Decision Trees", "Regularization", "Scikit-Learn", "Evaluation Metrics"] },
-      { week: 6, phase: "Machine Learning", title: "Unsupervised Learning & Feature Engineering", category: "ml", topics: ["K-Means & DBSCAN", "PCA & t-SNE", "Feature Selection", "Missing Data Imputation", "Dimensionality Reduction"] },
-      { week: 7, phase: "Machine Learning", title: "Ensemble Methods & Gradient Boosting", category: "ml", topics: ["Random Forests", "XGBoost", "LightGBM", "CatBoost", "Hyperparameter Tuning"] },
-      { week: 8, phase: "Machine Learning", title: "ML Systems & Experiment Tracking", category: "ml", topics: ["MLflow", "Weights & Biases", "Data Version Control (DVC)", "Model Registry", "Reproducibility"] },
-
-      { week: 9, phase: "Deep Learning", title: "Neural Network Fundamentals", category: "dl", topics: ["Perceptrons", "Backpropagation", "Activation Functions", "PyTorch Basics", "Optimizers (Adam/SGD)"] },
-      { week: 10, phase: "Deep Learning", title: "Computer Vision Foundations", category: "dl", topics: ["Convolutional Neural Networks", "ResNet & VGG", "Image Augmentation", "Transfer Learning", "Object Detection"] },
-      { week: 11, phase: "Deep Learning", title: "Sequence Modeling & NLP", category: "dl", topics: ["RNNs & LSTMs", "Tokenization", "Word Embeddings", "Sequence-to-Sequence", "Attention Mechanism"] },
-      { week: 12, phase: "Deep Learning", title: "Transformers Architecture", category: "dl", topics: ["Self-Attention", "Multi-Head Attention", "Encoder-Decoder", "Positional Encoding", "HuggingFace Transformers"] },
-
-      { week: 13, phase: "LLMs & GenAI", title: "Large Language Model Fundamentals", category: "llm", topics: ["Decoder-only Models", "Prompt Engineering", "Few-shot Learning", "Tokenization & Cost", "API Integration"] },
-      { week: 14, phase: "LLMs & GenAI", title: "Retrieval-Augmented Generation (RAG)", category: "llm", topics: ["Vector Databases (Chroma/Pinecone)", "Embeddings", "Chunking Strategies", "Hybrid Search", "Re-ranking"] },
-      { week: 15, phase: "LLMs & GenAI", title: "Fine-Tuning LLMs", category: "llm", topics: ["PEFT & LoRA", "QLoRA", "Dataset Curation", "Supervised Fine-Tuning (SFT)", "Evaluation (Ragas)"] },
-      { week: 16, phase: "LLMs & GenAI", title: "AI Agents & Tool Use", category: "llm", topics: ["ReAct Framework", "LangChain & LlamaIndex", "Function Calling", "Multi-Agent Systems", "Guardrails"] },
-
-      { week: 17, phase: "Production & MLOps", title: "Model Serving & Inference Optimization", category: "prod", topics: ["FastAPI", "vLLM", "Triton Inference Server", "Quantization (GPTQ/AWQ)", "Batching & Caching"] },
-      { week: 18, phase: "Production & MLOps", title: "Vector DBs at Scale & Production RAG", category: "prod", topics: ["Distributed Vector Search", "Scalable Ingestion", "Evaluation & Benchmarking", "Security & Privacy", "Caching Layer"] },
-      { week: 19, phase: "Production & MLOps", title: "Containerization & Orchestration", category: "prod", topics: ["Docker", "Docker Compose", "Kubernetes Basics", "Helm Charts", "GPU Passthrough"] },
-      { week: 20, phase: "Production & MLOps", title: "Monitoring, Observability & Evaluation", category: "prod", topics: ["Arize Phoenix", "LangSmith", "Prometheus & Grafana", "Logging & Tracing", "Drift Detection"] },
-      { week: 21, phase: "Production & MLOps", title: "Security, Privacy & Governance", category: "prod", topics: ["Prompt Injection Defense", "PII Redaction", "Data Privacy", "Rate Limiting", "Access Control"] },
-      { week: 22, phase: "Production & MLOps", title: "Edge AI & On-Device Models", category: "prod", topics: ["ONNX Runtime", "TensorRT", "Mobile Deployment", "Quantization for Edge", "Model Pruning"] },
-      { week: 23, phase: "Production & MLOps", title: "Distributed Training & Scaling", category: "prod", topics: ["Data Parallelism", "Tensor Parallelism", "DeepSpeed", "FSDP", "Multi-GPU Clusters"] },
-      { week: 24, phase: "Production & MLOps", title: "Capstone Project & Future Trends", category: "prod", topics: ["End-to-End System Design", "Production Architecture", "Scaling Strategies", "Capstone Presentation", "Future of AI Engineering"] }
-    ];
-
-    let completedWeeks = JSON.parse(localStorage.getItem('ai_atlas_completed') || '[]');
-    let currentFilter = 'all';
-    let searchQuery = '';
-
-    const weeksContainer = document.getElementById('weeks-container');
-    const emptyState = document.getElementById('empty-state');
-    const progressCount = document.getElementById('progress-count');
-    const totalCount = document.getElementById('total-count');
-    const progressPercent = document.getElementById('progress-percent');
-    const progressFill = document.getElementById('progress-fill');
-    const searchInput = document.getElementById('search');
-    const filterButtons = document.querySelectorAll('.filter');
-
-    totalCount.textContent = curriculumData.length;
-
-    function renderRoadmap() {
-      weeksContainer.innerHTML = '';
-
-      const filtered = curriculumData.filter(item => {
-        const matchesFilter = currentFilter === 'all' || item.category === currentFilter;
-        const query = searchQuery.toLowerCase().trim();
-        const matchesSearch = !query || 
-          item.title.toLowerCase().includes(query) ||
-          item.phase.toLowerCase().includes(query) ||
-          item.topics.some(t => t.toLowerCase().includes(query)) ||
-          item.week.toString() === query;
-        return matchesFilter && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        emptyState.style.display = 'block';
-      } else {
-        emptyState.style.display = 'none';
-      }
-
-      filtered.forEach(item => {
-        const isCompleted = completedWeeks.includes(item.week);
-        const weekEl = document.createElement('div');
-        weekEl.className = `week${isCompleted ? ' completed' : ''}`;
-        weekEl.dataset.week = item.week;
-
-        weekEl.innerHTML = `
-          <div class="week-number">
-            <div>
-              <span>Week</span>
-              <strong>${item.week}</strong>
-            </div>
-          </div>
-          <div class="week-details">
-            <div class="phase-name">${item.phase}</div>
-            <h3>${item.title}</h3>
-          </div>
-          <div class="topics">
-            ${item.topics.map(t => `<span class="topic">${t}</span>`).join('')}
-          </div>
-          <button class="check" aria-label="Mark week ${item.week} complete">✓</button>
-        `;
-
-        weekEl.addEventListener('click', (e) => {
-          toggleWeek(item.week);
-        });
-
-        weeksContainer.appendChild(weekEl);
-      });
-
-      updateProgress();
-    }
-
-    function toggleWeek(weekNum) {
-      if (completedWeeks.includes(weekNum)) {
-        completedWeeks = completedWeeks.filter(w => w !== weekNum);
-      } else {
-        completedWeeks.push(weekNum);
-      }
-      localStorage.setItem('ai_atlas_completed', JSON.stringify(completedWeeks));
-      renderRoadmap();
-    }
-
-    function updateProgress() {
-      const completed = completedWeeks.length;
-      const total = curriculumData.length;
-      const percent = Math.round((completed / total) * 100);
-
-      progressCount.textContent = completed;
-      progressPercent.textContent = `${percent}%`;
-      progressFill.style.width = `${percent}%`;
-    }
-
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderRoadmap();
-    });
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderRoadmap();
-      });
-    });
-
-    renderRoadmap();
-  </script>

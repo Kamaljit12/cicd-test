@@ -272,122 +272,174 @@
   <main class="shell">
     <section class="hero">
       <div>
-        <div class="eyebrow">24-week field guide</div>
-        <h1>Build the future.<br><em>One week at a time.</em></h1>
+        <span class="eyebrow">Curriculum Roadmap</span>
+        <h1>Master <em>AI Engineering</em> from Foundations to Production</h1>
       </div>
-      <p class="hero-copy">A focused route from Python fundamentals to production AI systems. Learn, build, and ship a portfolio that proves you can deliver.</p>
+      <p class="hero-copy">A comprehensive 24-week path covering Python foundations, Machine Learning, Deep Learning, LLMs, and Production Deployment.</p>
     </section>
 
-    <section class="progress-panel" aria-label="Roadmap progress">
-      <div class="progress-label"><strong id="progressValue">0%</strong><span id="progressText">0 of 24 weeks complete</span></div>
-      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-    </section>
-
-    <section>
-      <div class="toolbar">
-        <h2>The roadmap</h2>
-        <div class="filters" id="filters">
-          <button class="filter active" data-phase="All">All</button>
-          <button class="filter" data-phase="Foundations">Foundations</button>
-          <button class="filter" data-phase="Machine Learning">Machine Learning</button>
-          <button class="filter" data-phase="Deep Learning">Deep Learning</button>
-          <button class="filter" data-phase="Ship">Ship</button>
+    <div class="progress-panel">
+      <div class="progress-label">
+        <div>
+          <span>Overall Progress</span>
+          <div><strong id="progress-count">0</strong> / <span id="total-count">24</span> weeks</div>
         </div>
+        <span id="progress-percent">0%</span>
       </div>
-      <div class="weeks" id="weeks"></div>
-      <div class="empty" id="empty">No weeks match that search.</div>
-    </section>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <h2>Curriculum Modules</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All Weeks</button>
+        <button class="filter" data-filter="python">Python Foundations</button>
+        <button class="filter" data-filter="ml">Machine Learning</button>
+        <button class="filter" data-filter="dl">Deep Learning</button>
+        <button class="filter" data-filter="llm">LLMs & GenAI</button>
+        <button class="filter" data-filter="prod">Production & MLOps</button>
+      </div>
+    </div>
+
+    <div id="weeks-container" class="weeks"></div>
+    <div id="empty-state" class="empty">No matching curriculum weeks found.</div>
   </main>
 
   <script>
-    const roadmap = [
-      ["Foundations","Python foundations","Python, data types, control flow, functions"],
-      ["Foundations","Data with Python","NumPy, Pandas, notebooks, data cleaning"],
-      ["Foundations","Math for AI","Linear algebra, probability, statistics"],
-      ["Foundations","Developer workflow","Git, GitHub, shell, testing basics"],
-      ["Machine Learning","Regression","Linear regression, loss, gradient descent"],
-      ["Machine Learning","Classification","Logistic regression, metrics, decision boundaries"],
-      ["Machine Learning","Model evaluation","Cross-validation, bias, variance, tuning"],
-      ["Machine Learning","Feature engineering","Encoding, scaling, pipelines, leakage"],
-      ["Machine Learning","Trees and ensembles","Decision trees, random forests, XGBoost"],
-      ["Machine Learning","ML in practice","Training workflows, experiment tracking"],
-      ["Deep Learning","Neural networks","PyTorch, tensors, backpropagation"],
-      ["Deep Learning","Optimization","Activations, optimizers, regularization"],
-      ["Deep Learning","Computer vision","CNNs, transfer learning, image pipelines"],
-      ["Deep Learning","Natural language","Tokenization, embeddings, sequence models"],
-      ["Deep Learning","Transformers","Attention, Hugging Face, fine-tuning"],
-      ["Deep Learning","Generative AI","Prompting, RAG, vector databases"],
-      ["Deep Learning","LLM applications","LangChain, tools, evaluation, guardrails"],
-      ["Deep Learning","Advanced tuning","LoRA, quantization, serving strategies"],
-      ["Ship","API engineering","FastAPI, schemas, authentication, testing"],
-      ["Ship","Containers","Docker, environments, container workflows"],
-      ["Ship","Production delivery","CI/CD, cloud deployment, monitoring"],
-      ["Ship","MLOps","Caching, queues, model registry, retraining"],
-      ["Ship","Portfolio build","AI product, architecture, documentation"],
-      ["Ship","Polish and launch","Demo, case study, resume, interviews"]
+    const curriculumData = [
+      { week: 1, phase: "Python Foundations", title: "Advanced Python & Data Structures", category: "python", topics: ["Type Hints", "Iterators & Generators", "Decorators", "AsyncIO", "Dataclasses"] },
+      { week: 2, phase: "Python Foundations", title: "Functional Programming & Concurrency", category: "python", topics: ["Lambda & Closures", "Multiprocessing", "Threading", "Memory Management", "Profiling"] },
+      { week: 3, phase: "Python Foundations", title: "Engineering Tooling & Testing", category: "python", topics: ["Pytest", "Poetry", "Linter & Formatters", "CI/CD Setup", "Type Checking with MyPy"] },
+      { week: 4, phase: "Python Foundations", title: "Algorithms & Data Manipulation", category: "python", topics: ["NumPy Vectorization", "Pandas Performance", "Algorithmic Complexity", "Data Cleaning Pipelines", "Custom Data Structures"] },
+      
+      { week: 5, phase: "Machine Learning", title: "Supervised Learning Fundamentals", category: "ml", topics: ["Linear & Logistic Regression", "Decision Trees", "Regularization", "Scikit-Learn", "Evaluation Metrics"] },
+      { week: 6, phase: "Machine Learning", title: "Unsupervised Learning & Feature Engineering", category: "ml", topics: ["K-Means & DBSCAN", "PCA & t-SNE", "Feature Selection", "Missing Data Imputation", "Dimensionality Reduction"] },
+      { week: 7, phase: "Machine Learning", title: "Ensemble Methods & Gradient Boosting", category: "ml", topics: ["Random Forests", "XGBoost", "LightGBM", "CatBoost", "Hyperparameter Tuning"] },
+      { week: 8, phase: "Machine Learning", title: "ML Systems & Experiment Tracking", category: "ml", topics: ["MLflow", "Weights & Biases", "Data Version Control (DVC)", "Model Registry", "Reproducibility"] },
+
+      { week: 9, phase: "Deep Learning", title: "Neural Network Fundamentals", category: "dl", topics: ["Perceptrons", "Backpropagation", "Activation Functions", "PyTorch Basics", "Optimizers (Adam/SGD)"] },
+      { week: 10, phase: "Deep Learning", title: "Computer Vision Foundations", category: "dl", topics: ["Convolutional Neural Networks", "ResNet & VGG", "Image Augmentation", "Transfer Learning", "Object Detection"] },
+      { week: 11, phase: "Deep Learning", title: "Sequence Modeling & NLP", category: "dl", topics: ["RNNs & LSTMs", "Tokenization", "Word Embeddings", "Sequence-to-Sequence", "Attention Mechanism"] },
+      { week: 12, phase: "Deep Learning", title: "Transformers Architecture", category: "dl", topics: ["Self-Attention", "Multi-Head Attention", "Encoder-Decoder", "Positional Encoding", "HuggingFace Transformers"] },
+
+      { week: 13, phase: "LLMs & GenAI", title: "Large Language Model Fundamentals", category: "llm", topics: ["Decoder-only Models", "Prompt Engineering", "Few-shot Learning", "Tokenization & Cost", "API Integration"] },
+      { week: 14, phase: "LLMs & GenAI", title: "Retrieval-Augmented Generation (RAG)", category: "llm", topics: ["Vector Databases (Chroma/Pinecone)", "Embeddings", "Chunking Strategies", "Hybrid Search", "Re-ranking"] },
+      { week: 15, phase: "LLMs & GenAI", title: "Fine-Tuning LLMs", category: "llm", topics: ["PEFT & LoRA", "QLoRA", "Dataset Curation", "Supervised Fine-Tuning (SFT)", "Evaluation (Ragas)"] },
+      { week: 16, phase: "LLMs & GenAI", title: "AI Agents & Tool Use", category: "llm", topics: ["ReAct Framework", "LangChain & LlamaIndex", "Function Calling", "Multi-Agent Systems", "Guardrails"] },
+
+      { week: 17, phase: "Production & MLOps", title: "Model Serving & Inference Optimization", category: "prod", topics: ["FastAPI", "vLLM", "Triton Inference Server", "Quantization (GPTQ/AWQ)", "Batching & Caching"] },
+      { week: 18, phase: "Production & MLOps", title: "Vector DBs at Scale & Production RAG", category: "prod", topics: ["Distributed Vector Search", "Scalable Ingestion", "Evaluation & Benchmarking", "Security & Privacy", "Caching Layer"] },
+      { week: 19, phase: "Production & MLOps", title: "Containerization & Orchestration", category: "prod", topics: ["Docker", "Docker Compose", "Kubernetes Basics", "Helm Charts", "GPU Passthrough"] },
+      { week: 20, phase: "Production & MLOps", title: "Monitoring, Observability & Evaluation", category: "prod", topics: ["Arize Phoenix", "LangSmith", "Prometheus & Grafana", "Logging & Tracing", "Drift Detection"] },
+      { week: 21, phase: "Production & MLOps", title: "Security, Privacy & Governance", category: "prod", topics: ["Prompt Injection Defense", "PII Redaction", "Data Privacy", "Rate Limiting", "Access Control"] },
+      { week: 22, phase: "Production & MLOps", title: "Edge AI & On-Device Models", category: "prod", topics: ["ONNX Runtime", "TensorRT", "Mobile Deployment", "Quantization for Edge", "Model Pruning"] },
+      { week: 23, phase: "Production & MLOps", title: "Distributed Training & Scaling", category: "prod", topics: ["Data Parallelism", "Tensor Parallelism", "DeepSpeed", "FSDP", "Multi-GPU Clusters"] },
+      { week: 24, phase: "Production & MLOps", title: "Capstone Project & Future Trends", category: "prod", topics: ["End-to-End System Design", "Production Architecture", "Scaling Strategies", "Capstone Presentation", "Future of AI Engineering"] }
     ];
 
-    const saved = JSON.parse(localStorage.getItem("ai-atlas-progress") || "[]");
-    let completed = new Set(saved);
-    let phase = "All";
+    let completedWeeks = JSON.parse(localStorage.getItem('ai_atlas_completed') || '[]');
+    let currentFilter = 'all';
+    let searchQuery = '';
 
-    const weeks = document.getElementById("weeks");
-    const empty = document.getElementById("empty");
-    const search = document.getElementById("search");
+    const weeksContainer = document.getElementById('weeks-container');
+    const emptyState = document.getElementById('empty-state');
+    const progressCount = document.getElementById('progress-count');
+    const totalCount = document.getElementById('total-count');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressFill = document.getElementById('progress-fill');
+    const searchInput = document.getElementById('search');
+    const filterButtons = document.querySelectorAll('.filter');
 
-    function render() {
-      const term = search.value.trim().toLowerCase();
-      weeks.innerHTML = "";
-      let visible = 0;
+    totalCount.textContent = curriculumData.length;
 
-      roadmap.forEach((item, index) => {
-        const [itemPhase, title, topics] = item;
-        const matchesPhase = phase === "All" || itemPhase === phase;
-        const matchesSearch = !term || `${itemPhase} ${title} ${topics}`.toLowerCase().includes(term);
-        if (!matchesPhase || !matchesSearch) return;
-        visible++;
+    function renderRoadmap() {
+      weeksContainer.innerHTML = '';
 
-        const article = document.createElement("article");
-        article.className = "week" + (completed.has(index) ? " completed" : "");
-        article.innerHTML = `
-          <div class="week-number"><div><span>Week</span><strong>${String(index + 1).padStart(2, "0")}</strong></div></div>
-          <div class="week-details">
-            <div class="phase-name">${itemPhase}</div>
-            <h3>${title}</h3>
-          </div>
-          <div class="topics">${topics.split(", ").map(topic => `<span class="topic">${topic}</span>`).join("")}</div>
-          <button class="check" type="button" aria-label="${completed.has(index) ? "Mark incomplete" : "Mark complete"}" aria-pressed="${completed.has(index)}">&#10003;</button>
-        `;
-        article.querySelector(".check").addEventListener("click", () => {
-          completed.has(index) ? completed.delete(index) : completed.add(index);
-          localStorage.setItem("ai-atlas-progress", JSON.stringify([...completed]));
-          render();
-        });
-        weeks.appendChild(article);
+      const filtered = curriculumData.filter(item => {
+        const matchesFilter = currentFilter === 'all' || item.category === currentFilter;
+        const query = searchQuery.toLowerCase().trim();
+        const matchesSearch = !query || 
+          item.title.toLowerCase().includes(query) ||
+          item.phase.toLowerCase().includes(query) ||
+          item.topics.some(t => t.toLowerCase().includes(query)) ||
+          item.week.toString() === query;
+        return matchesFilter && matchesSearch;
       });
 
-      empty.style.display = visible ? "none" : "block";
+      if (filtered.length === 0) {
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+      }
+
+      filtered.forEach(item => {
+        const isCompleted = completedWeeks.includes(item.week);
+        const weekEl = document.createElement('div');
+        weekEl.className = `week${isCompleted ? ' completed' : ''}`;
+        weekEl.dataset.week = item.week;
+
+        weekEl.innerHTML = `
+          <div class="week-number">
+            <div>
+              <span>Week</span>
+              <strong>${item.week}</strong>
+            </div>
+          </div>
+          <div class="week-details">
+            <div class="phase-name">${item.phase}</div>
+            <h3>${item.title}</h3>
+          </div>
+          <div class="topics">
+            ${item.topics.map(t => `<span class="topic">${t}</span>`).join('')}
+          </div>
+          <button class="check" aria-label="Mark week ${item.week} complete">✓</button>
+        `;
+
+        weekEl.addEventListener('click', (e) => {
+          toggleWeek(item.week);
+        });
+
+        weeksContainer.appendChild(weekEl);
+      });
+
       updateProgress();
     }
 
-    function updateProgress() {
-      const count = completed.size;
-      const percent = Math.round(count / roadmap.length * 100);
-      document.getElementById("progressValue").textContent = percent + "%";
-      document.getElementById("progressText").textContent = `${count} of ${roadmap.length} weeks complete`;
-      document.getElementById("progressFill").style.width = percent + "%";
+    function toggleWeek(weekNum) {
+      if (completedWeeks.includes(weekNum)) {
+        completedWeeks = completedWeeks.filter(w => w !== weekNum);
+      } else {
+        completedWeeks.push(weekNum);
+      }
+      localStorage.setItem('ai_atlas_completed', JSON.stringify(completedWeeks));
+      renderRoadmap();
     }
 
-    document.getElementById("filters").addEventListener("click", event => {
-      const button = event.target.closest(".filter");
-      if (!button) return;
-      document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
-      phase = button.dataset.phase;
-      render();
+    function updateProgress() {
+      const completed = completedWeeks.length;
+      const total = curriculumData.length;
+      const percent = Math.round((completed / total) * 100);
+
+      progressCount.textContent = completed;
+      progressPercent.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderRoadmap();
     });
-    search.addEventListener("input", render);
-    render();
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderRoadmap();
+      });
+    });
+
+    renderRoadmap();
   </script>
-</body>
-</html>

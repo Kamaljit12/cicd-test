@@ -272,7 +272,13 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      pointer-events: auto;
       transition: all 180ms ease;
+    }
+    .tab-btn[data-course="python-basic"] {
+      cursor: pointer;
+      pointer-events: auto;
+      opacity: 1;
     }
     .tab-btn.active {
       border-color: var(--ink);
@@ -301,9 +307,9 @@
     <section class="hero">
       <div>
         <div class="eyebrow">Comprehensive Curriculum</div>
-        <h1>Master <em>Python Basics</em> from Scratch</h1>
+        <h1 id="course-title">Master <em>Python Basics</em> from Scratch</h1>
       </div>
-      <div class="hero-copy">
+      <div class="hero-copy" id="course-description">
         A structured path through core Python programming, data structures, OOP, and real-world scripting.
       </div>
     </section>
@@ -343,67 +349,88 @@
   <script>
     const coursesData = {
       "python-basic": {
-        title: "Python Basic Course",
+        title: "Master <em>Python Basics</em> from Scratch",
+        description: "A structured path through core Python programming, data structures, OOP, and real-world scripting.",
         weeks: [
           {
             id: 1,
             phase: "Foundations",
             title: "Introduction & Syntax",
-            topics: ["Variables", "Data Types", "Operators", "Basic I/O", "Type Conversion"]
+            topics: ["Variables", "Data Types", "Operators", "Basic I/O", "Type Conversion"],
+            exercises: ["Hello World script", "Basic calculator"],
+            resources: ["Python Docs: Syntax", "Interactive Python Basics"]
           },
           {
             id: 2,
             phase: "Control Flow",
             title: "Conditionals & Loops",
-            topics: ["if / elif / else", "for loops", "while loops", "break & continue", "Nested Loops"]
+            topics: ["if / elif / else", "for loops", "while loops", "break & continue", "Nested Loops"],
+            exercises: ["Number guessing game", "FizzBuzz implementation"],
+            resources: ["Control Flow Tutorial", "Python Control Flow Guide"]
           },
           {
             id: 3,
             phase: "Data Structures",
             title: "Lists & Tuples",
-            topics: ["List Methods", "Slicing", "List Comprehensions", "Tuples & Packing", "Immutability"]
+            topics: ["List Methods", "Slicing", "List Comprehensions", "Tuples & Packing", "Immutability"],
+            exercises: ["List manipulation challenges", "Tuple unpacking exercises"],
+            resources: ["Python Data Structures", "Comprehensions Guide"]
           },
           {
             id: 4,
             phase: "Data Structures",
             title: "Dictionaries & Sets",
-            topics: ["Dict Methods", "Key-Value Pairs", "Sets & Operations", "Set Comprehensions", "Iteration"]
+            topics: ["Dict Methods", "Key-Value Pairs", "Sets & Operations", "Set Comprehensions", "Iteration"],
+            exercises: ["Word frequency counter", "Set operations lab"],
+            resources: ["Dictionaries Documentation", "Sets Tutorial"]
           },
           {
             id: 5,
             phase: "Functions",
             title: "Functions & Scope",
-            topics: ["Defining Functions", "Parameters & Arguments", "Return Values", "Lambda Functions", "Local vs Global Scope"]
+            topics: ["Defining Functions", "Parameters & Arguments", "Return Values", "Lambda Functions", "Local vs Global Scope"],
+            exercises: ["Utility function library", "Lambda filter/map exercises"],
+            resources: ["Defining Functions", "Scope Rules in Python"]
           },
           {
             id: 6,
             phase: "Modules & I/O",
             title: "File Handling & Modules",
-            topics: ["Reading Files", "Writing Files", "Importing Modules", "math & random", "with Statement"]
+            topics: ["Reading Files", "Writing Files", "Importing Modules", "math & random", "with Statement"],
+            exercises: ["Log file analyzer", "Random generator module"],
+            resources: ["File I/O Guide", "Standard Library Overview"]
           },
           {
             id: 7,
             phase: "Error Handling",
             title: "Exceptions & Debugging",
-            topics: ["try / except", "finally block", "Raising Exceptions", "Custom Exceptions", "Debugging Tips"]
+            topics: ["try / except", "finally block", "Raising Exceptions", "Custom Exceptions", "Debugging Tips"],
+            exercises: ["Robust input validator", "Custom exception handler"],
+            resources: ["Errors and Exceptions", "Debugging Python Code"]
           },
           {
             id: 8,
             phase: "Object-Oriented Python",
             title: "Classes & Objects",
-            topics: ["Class Definition", "Constructor (__init__)", "Instance Methods", "Attributes", "Self Parameter"]
+            topics: ["Class Definition", "Constructor (__init__)", "Instance Methods", "Attributes", "Self Parameter"],
+            exercises: ["Bank account class", "Student database model"],
+            resources: ["Classes Guide", "OOP Concepts"]
           },
           {
             id: 9,
             phase: "Object-Oriented Python",
             title: "OOP Pillars",
-            topics: ["Inheritance", "Method Overriding", "Encapsulation", "Polymorphism", "Super() Function"]
+            topics: ["Inheritance", "Method Overriding", "Encapsulation", "Polymorphism", "Super() Function"],
+            exercises: ["Shape hierarchy", "Polymorphic payment system"],
+            resources: ["Inheritance in Python", "Polymorphism Deep Dive"]
           },
           {
             id: 10,
             phase: "Capstone",
             title: "Final Project & Review",
-            topics: ["Project Planning", "CLI Application", "Code Refactoring", "Unit Testing basics", "Course Wrap-up"]
+            topics: ["Project Planning", "CLI Application", "Code Refactoring", "Unit Testing basics", "Course Wrap-up"],
+            exercises: ["Build a CLI Task Manager", "Write basic unit tests"],
+            resources: ["Project Best Practices", "unittest Module Guide"]
           }
         ]
       }
@@ -437,10 +464,21 @@
     const progressPercent = document.getElementById("progress-percent");
     const searchInput = document.querySelector(".search");
     const filterButtons = document.querySelectorAll(".filter");
+    const tabButtons = document.querySelectorAll(".tab-btn");
 
-    function render() {
+    function renderCourse() {
       const course = coursesData[currentCourseKey];
       if (!course) return;
+
+      const titleEl = document.getElementById("course-title") || document.querySelector(".hero h1");
+      if (titleEl && course.title) {
+        titleEl.innerHTML = course.title;
+      }
+
+      const descEl = document.getElementById("course-description") || document.querySelector(".hero-copy");
+      if (descEl && course.description) {
+        descEl.textContent = course.description;
+      }
 
       weeksContainer.innerHTML = "";
       let completedCount = 0;
@@ -476,6 +514,8 @@
           <div class="week-details">
             <div class="phase-name">${week.phase}</div>
             <h3>${week.title}</h3>
+            ${week.exercises ? `<div class="exercises" style="margin-top:6px; font-size:12px; color:var(--muted);"><strong>Exercises:</strong> ${week.exercises.join(", ")}</div>` : ''}
+            ${week.resources ? `<div class="resources" style="margin-top:4px; font-size:12px; color:var(--muted);"><strong>Resources:</strong> ${week.resources.join(", ")}</div>` : ''}
           </div>
           <div class="topics">
             ${week.topics.map(t => `<span class="topic">${t}</span>`).join("")}
@@ -489,7 +529,7 @@
         checkBtn.addEventListener("click", () => {
           progressState[week.id] = !progressState[week.id];
           saveProgress();
-          render();
+          renderCourse();
         });
 
         weeksContainer.appendChild(weekEl);
@@ -500,10 +540,20 @@
 
       // Progress bar
       const totalWeeks = course.weeks.length;
-      const pct = Math.round((completedCount / totalWeeks) * 100);
+      const pct = totalWeeks > 0 ? Math.round((completedCount / totalWeeks) * 100) : 0;
       progressFill.style.width = pct + "%";
       progressPercent.textContent = pct + "%";
     }
+
+    // Event listeners for tabs
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCourseKey = btn.dataset.course;
+        renderCourse();
+      });
+    });
 
     // Event listeners for filters
     filterButtons.forEach(btn => {
@@ -511,18 +561,18 @@
         filterButtons.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeFilter = btn.getAttribute("data-filter");
-        render();
+        renderCourse();
       });
     });
 
     // Search input
     searchInput.addEventListener("input", e => {
       searchQuery = e.target.value;
-      render();
+      renderCourse();
     });
 
     // Initial render
-    render();
+    renderCourse();
   </script>
 </body>
 </html>
